@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Salesforce API Name Copier",
+  "version": "1.0",
+  "description": "Affiche et permet de copier rapidement les API names des champs dans Salesforce Lightning.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.lightning.force.com/*",
+    "*://*.salesforce.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Salesforce API Name Copier"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.lightning.force.com/*",
+        "*://*.salesforce.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

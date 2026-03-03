@@ -1,0 +1,63 @@
+/* content.css */
+
+/* Style pour le badge injecté */
+.sfdc-api-name-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #f3f3f3;
+  border: 1px solid #d8dde6;
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin-left: 8px;
+  font-size: 11px;
+  font-family: 'Salesforce Sans', Arial, sans-serif;
+  color: #54698d;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  vertical-align: middle;
+  line-height: 1.2;
+  white-space: nowrap;
+  z-index: 100; /* S'assurer qu'il est au-dessus des autres éléments */
+}
+
+/* Effet au survol */
+.sfdc-api-name-badge:hover {
+  background-color: #e0e5ee;
+  border-color: #c9d0dc;
+  color: #0176d3; /* Salesforce Blue */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Style du texte de l'API Name */
+.sfdc-api-name-badge .api-text {
+  margin-right: 4px;
+  font-weight: 500;
+}
+
+/* Style de l'icône de copie */
+.sfdc-api-name-badge .copy-icon {
+  fill: currentColor;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.sfdc-api-name-badge:hover .copy-icon {
+  opacity: 1;
+}
+
+/* État "Copié !" */
+.sfdc-api-name-badge.copied {
+  background-color: #e8f5e9; /* Vert clair */
+  border-color: #c8e6c9;
+  color: #2e7d32; /* Vert foncé */
+}
+
+.sfdc-api-name-badge.copied .copy-icon {
+  display: none; /* Cacher l'icône pendant le message "Copié !" */
+}
+
+/* Ajustements spécifiques pour l'intégration dans Salesforce */
+/* Si le badge est injecté dans un label, on s'assure qu'il ne casse pas la mise en page */
+.slds-form-element__label .sfdc-api-name-badge {
+  margin-top: -2px; /* Ajustement vertical fin */
+}
